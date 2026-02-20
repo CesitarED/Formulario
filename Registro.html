@@ -4,83 +4,404 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro</title>
+    <title>Registro de Inscripción</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #e9ecef;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-top: 6px solid #003366;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: #003366;
+            text-transform: uppercase;
+        }
+
+        fieldset {
+            border: 1px solid #ced4da;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+
+        legend {
+            font-weight: bold;
+            padding: 0 10px;
+            color: #003366;
+            font-size: 16px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .col label {
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="file"],
+        input[type="datetime-local"] {
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus {
+            border-color: #0056b3;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .checkbox-group label,
+        .radio-group label {
+            font-weight: normal;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Lógica mejorada: diferenciar visualmente las áreas exclusivas de administración */
+        .admin-box {
+            background-color: #f8dbdb;
+            border: 1px dashed #d9534f;
+        }
+
+        .admin-box legend {
+            color: #c9302c;
+        }
+
+        .readonly-input {
+            background-color: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .constancia-text {
+            font-size: 13px;
+            text-align: justify;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #eef2f5;
+            border-left: 4px solid #003366;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit {
+            background-color: #003366;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #002244;
+        }
+
+        .btn-back {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background-color: #5a6268;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
-    <h1 align="center">Formulario de inscripcion</h1>
+    <div class="container">
+        <h1>Formulario de Inscripción</h1>
 
-    <form align="left">
-        <section style="margin-left: 20px;">
-            <p>
-                <strong>Fecha de Inscripcion: </strong>
-                <span id="fecha"></span>
-                <br>
-                <br>
-                Seleccionar el area a la cual se incribe:
-                <br>
-                <input type="checkbox" id="area1" name="area1">
-                <label for="area1">Humanidades</label>
-                <br>
-                <input type="checkbox" id="area2" name="area2">
-                <label for="area2">Juridica</label>
-                <br>
-                <input type="checkbox" id="area3" name="area3">
-                <label for="area3">Electivas</label>
-            </p>
-        </section>
+        <form action="#" method="POST">
 
-        <br>
-        <section>
-            <fieldset style="margin-left: 20px;">
-                <legend>Inscripcion</legend>
+            <!-- Información General -->
+            <fieldset>
+                <legend>Información de la Inscripción</legend>
+                <div class="row">
+                    <div class="col">
+                        <label>Fecha de Entrega:</label>
+                        <input type="text" id="fecha" class="readonly-input" readonly>
+                    </div>
+                    <div class="col">
+                        <label>Consecutivo de Inscripción No.:</label>
+                        <input type="text" value="Generado por el sistema" class="readonly-input" readonly>
+                    </div>
+                </div>
 
-                <label for="Pnombre">Primer Nombre</label>
-                <input type="text" id="Pnombre" name="Pnombre">
+                <div class="row">
+                    <div class="col">
+                        <label>Relacionar el área a la cual se inscribe:</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="area" value="Humanidades"> Área Humanidades</label>
+                            <label><input type="checkbox" name="area" value="Juridica"> Área Jurídica</label>
+                            <label><input type="checkbox" name="area" value="Electivas"> Área Electivas</label>
+                        </div>
+                    </div>
+                </div>
 
-                <label for="Snombre">Segundo Nombre</label>
-                <input type="text" id="Snombre" name="Snombre">
-                <br><br>
-
-                <label for="PrimerApellido">Primer Apellido</label>
-                <input type="text" id="PrimerApellido" name="PrimerApellido">
-
-                <label for="SegundoApellido">Segundo Apellido</label>
-                <input type="text" id="SegundoApellido" name="SegundoApellido">
-                <br><br>
-                <label for="Cedula">Numero de cedula</label>
-                <input type="text" id="Cedula" name="Cedula">
-                <label for="Genero">Tipo de genero:</label>
-                <input type="radio" id="Masculino" name="Genero">
-                <label for="Masculino">Masculino</label>
-                <input type="radio" id="Femenino" name="Genero">
-                <label for="Femenino">Femenino</label>
-                <br><br>
-
+                <div class="row">
+                    <div class="col">
+                        <label for="asignaturas">Relacionar la(s) asignatura(s) a la(s) que se inscribe (Máximo
+                            dos):</label>
+                        <input type="text" id="asignaturas" name="asignaturas"
+                            placeholder="Ej. Lógica Matemática, Ética">
+                    </div>
+                </div>
             </fieldset>
-        </section>
-    </form>
 
-    <br>
+            <!-- Datos Personales -->
+            <fieldset>
+                <legend>Datos Personales</legend>
+                <div class="row">
+                    <div class="col">
+                        <label for="PrimerApellido">Primer Apellido:</label>
+                        <input type="text" id="PrimerApellido" name="PrimerApellido" required>
+                    </div>
+                    <div class="col">
+                        <label for="SegundoApellido">Segundo Apellido:</label>
+                        <input type="text" id="SegundoApellido" name="SegundoApellido">
+                    </div>
+                    <div class="col">
+                        <label for="Nombres">Nombres:</label>
+                        <input type="text" id="Nombres" name="Nombres" required>
+                    </div>
+                </div>
 
-    <p align="center">
-        <a href="index.html"><button>Volver al inicio</button></a>
-        <button type="submit">Registrarse</button>
-    </p>
+                <div class="row">
+                    <div class="col" style="flex: 1.5;">
+                        <label for="Cedula">Documento de Identificación (Cédula No.):</label>
+                        <input type="number" id="Cedula" name="Cedula" required>
+                    </div>
+                    <div class="col">
+                        <label for="Expedicion">Expedida en (De):</label>
+                        <input type="text" id="Expedicion" name="Expedicion" required>
+                    </div>
+                    <div class="col">
+                        <label>Sexo:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="Sexo" value="F" required> F</label>
+                            <label><input type="radio" name="Sexo" value="M" required> M</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <label for="Pais">País:</label>
+                        <input type="text" id="Pais" name="Pais" value="Colombia" required>
+                    </div>
+                </div>
 
-    <!-- SCRIPT: Fecha -->
+                <div class="row">
+                    <!-- Mejora lógica: uso de input date en lugar de campos de texto separados para día, mes, año -->
+                    <div class="col">
+                        <label for="FechaNacimiento">Fecha de Nacimiento:</label>
+                        <input type="date" id="FechaNacimiento" name="FechaNacimiento" required>
+                    </div>
+                    <div class="col">
+                        <label for="MunicipioNacimiento">Municipio (Nacimiento):</label>
+                        <input type="text" id="MunicipioNacimiento" name="MunicipioNacimiento" required>
+                    </div>
+                    <div class="col">
+                        <label for="DeptoNacimiento">Departamento (Nacimiento):</label>
+                        <input type="text" id="DeptoNacimiento" name="DeptoNacimiento" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Datos de Correspondencia -->
+            <fieldset>
+                <legend>Dirección de Correspondencia</legend>
+                <div class="row">
+                    <div class="col">
+                        <label for="DeptoMuniCorresp">Departamento / Municipio:</label>
+                        <input type="text" id="DeptoMuniCorresp" name="DeptoMuniCorresp" required>
+                    </div>
+                    <div class="col">
+                        <label for="Telefono">Teléfono Fijo y Celular:</label>
+                        <input type="tel" id="Telefono" name="Telefono" required>
+                    </div>
+                    <div class="col">
+                        <label for="Email">E-mail:</label>
+                        <input type="email" id="Email" name="Email" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Disponibilidad de Tiempo -->
+            <fieldset>
+                <legend>Disponibilidad de Tiempo para Desarrollar la Cátedra</legend>
+                <div class="row">
+                    <div class="col">
+                        <label>Días:</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="dias" value="Lunes"> Lunes</label>
+                            <label><input type="checkbox" name="dias" value="Martes"> Martes</label>
+                            <label><input type="checkbox" name="dias" value="Miercoles"> Miércoles</label>
+                            <label><input type="checkbox" name="dias" value="Jueves"> Jueves</label>
+                            <label><input type="checkbox" name="dias" value="Viernes"> Viernes</label>
+                            <label><input type="checkbox" name="dias" value="Sabado"> Sábado</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label>Horario:</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="horario" value="Mañana"> Mañana</label>
+                            <label><input type="checkbox" name="horario" value="Tarde"> Tarde</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Documentos Adjuntos -->
+            <fieldset>
+                <legend>Documentos Adjuntos a este Formulario</legend>
+                <div class="row">
+                    <div class="col">
+                        <!-- Mejora: En un formulario web es ideal recibir el archivo pdf de la hoja de vida -->
+                        <label for="HojaVida">Adjuntar Hoja de Vida (PDF):</label>
+                        <input type="file" id="HojaVida" name="HojaVida" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <div class="col">
+                        <label for="Folios">Hoja de Vida soportada en (Número de folios entregados):</label>
+                        <input type="text" id="Folios" name="Folios" placeholder="Ej. Cinco (5) folios">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Constancia de Inscripción -->
+            <fieldset>
+                <legend>Constancia de Inscripción</legend>
+                <div class="constancia-text">
+                    La hoja de vida del profesional, arriba señalado se radicó ante la Secretaría del Área Académica de
+                    la Escuela, con el fin de inscribirse para participar dentro de la convocatoria de selección de
+                    profesionales para conformar el Banco de elegibles como docentes hora cátedra de la Escuela de
+                    Policía Rafael Reyes, en los programas de TÉCNICO PROFESIONAL EN SERVICIO DE POLICÍA.
+                </div>
+
+                <div class="row" style="margin-top: 15px;">
+                    <div class="col">
+                        <label style="display:flex; align-items:center; gap:8px; font-weight: normal; cursor: pointer;">
+                            <input type="checkbox" required> Conozco y acepto los términos de la inscripción.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
+                        <label for="FirmaAspirante">Firma del Aspirante (Escriba su Nombre y Apellidos):</label>
+                        <input type="text" id="FirmaAspirante" name="FirmaAspirante" placeholder="Firma digital"
+                            required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Uso Exclusivo Institución (Lógica mejorada: esto no lo debe llenar el aspirante en un form web) -->
+            <fieldset class="admin-box">
+                <legend>Para Uso Exclusivo de la Institución (No Diligenciar)</legend>
+                <div class="row">
+                    <div class="col">
+                        <label>Fecha y hora de recepción de los documentos:</label>
+                        <input type="datetime-local" class="readonly-input" disabled>
+                    </div>
+                    <div class="col">
+                        <label>Firma funcionario que recepciona (Cargo):</label>
+                        <input type="text" class="readonly-input" placeholder="Espacio reservado" disabled>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Acciones -->
+            <div class="buttons">
+                <a href="index.html">
+                    <button type="button" class="btn-back">Volver al inicio</button>
+                </a>
+                <button type="submit" class="btn-submit">Registrarse</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- SCRIPT: Fecha Automática -->
     <script>
         const fechaActual = new Date();
-
         const dia = String(fechaActual.getDate()).padStart(2, '0');
         const mes = String(fechaActual.getMonth() + 1).padStart(2, '0');
         const año = fechaActual.getFullYear();
-
         const fechaFormateada = dia + "/" + mes + "/" + año;
 
-        document.getElementById("fecha").innerText = fechaFormateada;
+        // Se usa .value en lugar de .innerText por ser ahora un campo de tipo input (y está de sólo lectura)
+        document.getElementById("fecha").value = fechaFormateada;
     </script>
-
 </body>
 
 </html>
