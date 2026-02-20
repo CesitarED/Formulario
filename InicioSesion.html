@@ -4,13 +4,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio de Sesion</title>
+    <title>Inicio de Sesión</title>
 </head>
 
 <body>
-    <h1 align="center">Inicio de Sesion</h1>
+    <h1 align="center">Inicio de Sesión</h1>
+
+    <section align="center">
+        <!-- El formulario no hace submit real, la lógica la maneja JS abajo -->
+        <form id="loginForm"
+            style="display: inline-block; text-align: left; border: 1px solid #ccc; padding: 20px; border-radius: 5px;">
+            <fieldset>
+                <legend>Ingreso</legend>
+                <p>
+                    <label for="usuario">Usuario:</label><br>
+                    <input type="text" id="usuario" name="usuario" required>
+                </p>
+                <p>
+                    <label for="contrasena">Contraseña:</label><br>
+                    <input type="password" id="contrasena" name="contrasena" required>
+                </p>
+                <!-- Mensaje de error oculto por defecto -->
+                <p id="errorMensaje" style="color: red; display: none; font-size: 14px;">
+                    Usuario o contraseña incorrectos.
+                </p>
+            </fieldset>
+
+            <p align="center">
+                <button type="submit">Ingresar</button>
+            </p>
+        </form>
+    </section>
+
     <br>
     <p align="center"><a href="index.html"><button>Volver al inicio</button></a></p>
+
+    <script>
+        // Capturar el evento de envío del formulario
+        document.getElementById('loginForm').addEventListener('submit', function (event) {
+            // Prevenir que la página se recargue (comportamiento por defecto del form)
+            event.preventDefault();
+
+            // Obtener los valores ingresados
+            const user = document.getElementById('usuario').value;
+            const pass = document.getElementById('contrasena').value;
+
+            // Mostrar el elemento del mensaje de error por si estaba oculto
+            const errorMsg = document.getElementById('errorMensaje');
+
+            // Validar credenciales quemadas: Usuario "admin", Contraseña "1234"
+            if (user === "admin" && pass === "1234") {
+                // Si es correcto, redirigimos a la página de bienvenida (index.html o la que definas)
+                // Asumo que tu página principal es index.html
+                window.location.href = "bienvenida.html";
+            } else {
+                // Si es incorrecto, mostramos el mensaje de error
+                errorMsg.style.display = "block";
+            }
+        });
+    </script>
 </body>
 
 </html>

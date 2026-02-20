@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del Formulario</title>
+</head>
+
+<body>
+    <h1 align="center">Detalles de Inscripción #001</h1>
+
+    <section align="center">
+        <!-- El form apunta a Bienvenida.html para simular que se guarda y se regresa a la tabla -->
+        <form action="Bienvenida.html" method="GET"
+            style="display: inline-block; text-align: left; max-width: 800px; width: 100%;">
+
+            <!-- Información General (Solo Lectura) -->
+            <fieldset>
+                <legend>Información de la Inscripción (Solo Lectura)</legend>
+                <p>
+                    <label>Fecha de Entrega:</label>
+                    <input type="text" value="20/02/2026" disabled>
+                </p>
+                <p>
+                    <label>Consecutivo de Inscripción No.:</label>
+                    <input type="text" value="#001" disabled>
+                </p>
+                <p>
+                    <label>Relacionar el área a la cual se inscribe:</label><br>
+                    <label><input type="checkbox" checked disabled> Área Humanidades</label><br>
+                    <label><input type="checkbox" checked disabled> Área Jurídica</label><br>
+                    <label><input type="checkbox" disabled> Área Electivas</label>
+                </p>
+                <p>
+                    <label>Relacionar la(s) asignatura(s) a la(s) que se inscribe (Máximo dos):</label><br>
+                    <input type="text" value="Derecho Penal, Sociología" disabled>
+                </p>
+            </fieldset>
+
+            <!-- Datos Personales (Solo Lectura) -->
+            <fieldset>
+                <legend>Datos Personales (Solo Lectura)</legend>
+                <p>
+                    <label>Primer Apellido:</label>
+                    <input type="text" value="Pérez" disabled>
+                </p>
+                <p>
+                    <label>Segundo Apellido:</label>
+                    <input type="text" value="Gómez" disabled>
+                </p>
+                <p>
+                    <label>Nombres:</label>
+                    <input type="text" value="Juan" disabled>
+                </p>
+                <p>
+                    <label>Documento de Identificación (Cédula No.):</label>
+                    <input type="number" value="123456789" disabled>
+                </p>
+                <p>
+                    <label>Expedida en (De):</label>
+                    <input type="text" value="Bogotá" disabled>
+                </p>
+                <p>
+                    <label>Sexo:</label>
+                    <label><input type="radio" disabled> F</label>
+                    <label><input type="radio" checked disabled> M</label>
+                </p>
+                <p>
+                    <label>País:</label>
+                    <input type="text" value="Colombia" disabled>
+                </p>
+                <p>
+                    <label>Fecha de Nacimiento:</label>
+                    <input type="date" value="1995-05-15" disabled>
+                </p>
+                <p>
+                    <label>Municipio (Nacimiento):</label>
+                    <input type="text" value="Bogotá" disabled>
+                </p>
+                <p>
+                    <label>Departamento (Nacimiento):</label>
+                    <input type="text" value="Cundinamarca" disabled>
+                </p>
+            </fieldset>
+
+            <!-- Datos de Correspondencia (Solo Lectura) -->
+            <fieldset>
+                <legend>Dirección de Correspondencia (Solo Lectura)</legend>
+                <p>
+                    <label>Departamento / Municipio:</label>
+                    <input type="text" value="Cundinamarca / Bogotá" disabled>
+                </p>
+                <p>
+                    <label>Teléfono Fijo y Celular:</label>
+                    <input type="tel" value="3001234567" disabled>
+                </p>
+                <p>
+                    <label>E-mail:</label>
+                    <input type="email" value="juan.perez@email.com" disabled>
+                </p>
+            </fieldset>
+
+            <!-- Disponibilidad de Tiempo (Solo Lectura) -->
+            <fieldset>
+                <legend>Disponibilidad de Tiempo (Solo Lectura)</legend>
+                <p>
+                    <label>Días:</label><br>
+                    <label><input type="checkbox" checked disabled> Lunes</label><br>
+                    <label><input type="checkbox" checked disabled> Martes</label><br>
+                    <label><input type="checkbox" checked disabled> Miércoles</label><br>
+                    <label><input type="checkbox" disabled> Jueves</label><br>
+                    <label><input type="checkbox" disabled> Viernes</label><br>
+                    <label><input type="checkbox" disabled> Sábado</label>
+                </p>
+                <p>
+                    <label>Horario:</label><br>
+                    <label><input type="checkbox" checked disabled> Mañana</label><br>
+                    <label><input type="checkbox" disabled> Tarde</label>
+                </p>
+            </fieldset>
+
+            <!-- Documentos Adjuntos (Solo Lectura) -->
+            <fieldset>
+                <legend>Documentos Adjuntos (Solo Lectura)</legend>
+                <p>
+                    <label>Hoja de Vida (PDF):</label><br>
+                    <a href="#">📋 Descargar hoja_de_vida_juan_perez.pdf</a>
+                </p>
+                <p>
+                    <label>Hoja de Vida soportada en (Número de folios entregados):</label>
+                    <input type="text" value="Cinco (5) folios" disabled>
+                </p>
+            </fieldset>
+
+            <!-- Constancia de Inscripción (Solo Lectura) -->
+            <fieldset>
+                <legend>Constancia de Inscripción (Solo Lectura)</legend>
+                <p align="justify">
+                    La hoja de vida del profesional, arriba señalado se radicó ante la Secretaría del Área Académica de
+                    la Escuela, con el fin de inscribirse para participar dentro de la convocatoria de selección de
+                    profesionales para conformar el Banco de elegibles como docentes hora cátedra de la Escuela de
+                    Policía Rafael Reyes, en los programas de TÉCNICO PROFESIONAL EN SERVICIO DE POLICÍA.
+                </p>
+                <p>
+                    <label>
+                        <input type="checkbox" checked disabled> Conozco y acepto los términos de la inscripción.
+                    </label>
+                </p>
+                <p>
+                    <label>Firma del Aspirante (Escriba su Nombre y Apellidos):</label>
+                    <input type="text" value="Juan Pérez Gómez" disabled>
+                </p>
+            </fieldset>
+
+            <!-- Uso Exclusivo Institución (ADMIN) - MODIFICABLE -->
+            <fieldset>
+                <legend>Decisión (Uso Exclusivo de la Institución)</legend>
+                <p>
+                    <label>Fecha y hora de Recepción/Validación:</label><br>
+                    <input type="datetime-local" id="fechaValidacion" required>
+                </p>
+                <p>
+                    <label>Firma funcionario que verifica (Cargo):</label><br>
+                    <input type="text" value="Admin / Secretario Académico" required>
+                </p>
+
+                <p>
+                    <label><strong>Estado del Formulario:</strong></label><br>
+                    <label><input type="radio" name="estadoAdmin" value="Aprobar" required> Aprobar</label><br>
+                    <label><input type="radio" name="estadoAdmin" value="Rechazar" required> Rechazar</label>
+                </p>
+
+                <p>
+                    <label>Observaciones (Opcional):</label><br>
+                    <textarea rows="4" style="width: 100%;" placeholder="Motivo de la decisión..."></textarea>
+                </p>
+            </fieldset>
+
+            <!-- Acciones -->
+            <p align="center">
+                <a href="Bienvenida.html">
+                    <button type="button">Cancelar / Volver</button>
+                </a>
+                <button type="submit">Guardar Decisión</button>
+            </p>
+        </form>
+    </section>
+
+    <!-- Script para llenar automáticamente la hora actual del administrador -->
+    <script>
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.getElementById('fechaValidacion').value = now.toISOString().slice(0, 16);
+    </script>
+</body>
+
+</html>
