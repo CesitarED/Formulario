@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+</head>
+
+<body>
+    <h1 align="center">Formulario de inscripcion</h1>
+
+    <form align="left">
+        <section style="margin-left: 20px;">
+            <p>
+                <strong>Fecha de Inscripcion: </strong>
+                <span id="fecha"></span>
+                <br>
+                <br>
+                Seleccionar el area a la cual se incribe:
+                <br>
+                <input type="checkbox" id="area1" name="area1">
+                <label for="area1">Humanidades</label>
+                <br>
+                <input type="checkbox" id="area2" name="area2">
+                <label for="area2">Juridica</label>
+                <br>
+                <input type="checkbox" id="area3" name="area3">
+                <label for="area3">Electivas</label>
+            </p>
+        </section>
+
+        <br>
+        <section>
+            <fieldset style="margin-left: 20px;">
+                <legend>Inscripcion</legend>
+
+                <label for="Pnombre">Primer Nombre</label>
+                <input type="text" id="Pnombre" name="Pnombre">
+
+                <label for="Snombre">Segundo Nombre</label>
+                <input type="text" id="Snombre" name="Snombre">
+                <br><br>
+
+                <label for="PrimerApellido">Primer Apellido</label>
+                <input type="text" id="PrimerApellido" name="PrimerApellido">
+
+                <label for="SegundoApellido">Segundo Apellido</label>
+                <input type="text" id="SegundoApellido" name="SegundoApellido">
+                <br><br>
+                <label for="Cedula">Numero de cedula</label>
+                <input type="text" id="Cedula" name="Cedula">
+                <label for="Genero">Tipo de genero:</label>
+                <input type="radio" id="Masculino" name="Genero">
+                <label for="Masculino">Masculino</label>
+                <input type="radio" id="Femenino" name="Genero">
+                <label for="Femenino">Femenino</label>
+                <br><br>
+
+            </fieldset>
+        </section>
+    </form>
+
+    <br>
+
+    <p align="center">
+        <a href="index.html"><button>Volver al inicio</button></a>
+        <button type="submit">Registrarse</button>
+    </p>
+
+    <!-- SCRIPT: Fecha -->
+    <script>
+        const fechaActual = new Date();
+
+        const dia = String(fechaActual.getDate()).padStart(2, '0');
+        const mes = String(fechaActual.getMonth() + 1).padStart(2, '0');
+        const año = fechaActual.getFullYear();
+
+        const fechaFormateada = dia + "/" + mes + "/" + año;
+
+        document.getElementById("fecha").innerText = fechaFormateada;
+    </script>
+
+</body>
+
+</html>
